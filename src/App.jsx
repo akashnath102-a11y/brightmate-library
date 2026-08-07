@@ -5,6 +5,7 @@ import {
   Image as ImageIcon, Users, Receipt, ShieldCheck, Lock, LogOut,
   UserPlus, Settings
 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import { supabase } from "./supabaseClient";
 
 const RELATIONS = ["S/O", "D/O", "W/O"];
@@ -459,13 +460,19 @@ export default function App() {
 
   // ---- render states ----
   if (authLoading || (session && profileLoading && !profile)) {
-    return <div className="bl-root"><div className="bl-gate"><p className="bl-gate-copy">Opening the register…</p></div></div>;
+    return (
+      <div className="bl-root">
+        <div className="bl-gate"><p className="bl-gate-copy">Opening the register…</p></div>
+        <Analytics />
+      </div>
+    );
   }
 
   if (!session) {
     return (
       <div className="bl-root">
         <AuthGate onSignIn={handleSignIn} onSignUp={handleSignUp} />
+        <Analytics />
       </div>
     );
   }
@@ -481,6 +488,7 @@ export default function App() {
             <button className="bl-btn" style={{ width: "100%" }} onClick={handleSignOut}><LogOut size={14} /> Sign out</button>
           </div>
         </div>
+        <Analytics />
       </div>
     );
   }
@@ -501,6 +509,7 @@ export default function App() {
             <button className="bl-btn" style={{ width: "100%" }} onClick={handleSignOut}><LogOut size={14} /> Sign out</button>
           </div>
         </div>
+        <Analytics />
       </div>
     );
   }
@@ -705,6 +714,7 @@ export default function App() {
       )}
 
       {toast && <div className="bl-toast"><Check size={14} /> {toast}</div>}
+      <Analytics />
     </div>
   );
 }
