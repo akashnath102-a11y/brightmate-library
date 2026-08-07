@@ -5,6 +5,7 @@ import {
   Image as ImageIcon, Users, Receipt, ShieldCheck, Lock, LogOut,
   UserPlus, Settings
 } from "lucide-react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { supabase } from "./supabaseClient";
 
 const RELATIONS = ["S/O", "D/O", "W/O"];
@@ -705,6 +706,7 @@ export default function App() {
       )}
 
       {toast && <div className="bl-toast"><Check size={14} /> {toast}</div>}
+      <SpeedInsights />
     </div>
   );
 }
